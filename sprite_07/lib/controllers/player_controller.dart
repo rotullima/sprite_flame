@@ -6,13 +6,13 @@ import '../enums/direction.dart';
 class PlayerController extends Component {
   /// Kecepatan gerakan player (pixel per detik)
   final double moveSpeed = 200.0;
-  
+
   /// Arah gerakan saat ini
   Direction currentDirection = Direction.none;
-  
+
   /// Callback yang dipanggil ketika arah berubah
   Function(Direction)? onDirectionChanged;
-  
+
   /// Callback yang dipanggil ketika posisi berubah
   Function(Vector2)? onPositionChanged;
 
@@ -41,13 +41,13 @@ class PlayerController extends Component {
   /// Memperbarui arah berdasarkan tombol yang sedang ditekan
   void _updateDirectionFromPressedKeys() {
     Direction newDirection = Direction.none;
-    
+
     if (_pressedKeys.contains(LogicalKeyboardKey.arrowLeft)) {
       newDirection = Direction.left;
     } else if (_pressedKeys.contains(LogicalKeyboardKey.arrowRight)) {
       newDirection = Direction.right;
     }
-    
+
     _updateDirection(newDirection);
   }
 
@@ -66,7 +66,7 @@ class PlayerController extends Component {
         return Vector2(-moveSpeed, 0);
       case Direction.right:
         return Vector2(moveSpeed, 0);
-      case Direction.none:
+      default:
         return Vector2.zero();
     }
   }

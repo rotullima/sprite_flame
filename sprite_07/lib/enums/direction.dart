@@ -6,4 +6,10 @@ enum Direction {
   left,
   /// Bergerak ke kanan
   right,
+  /// Animasi jalan
+  walk,
+  /// Animasi lompat
+  jump,
+  /// Animasi mati
+  dead,
 }
